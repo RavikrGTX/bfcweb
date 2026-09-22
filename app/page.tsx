@@ -1,25 +1,19 @@
 import Image from "next/image";
 import Link from "next/link";
-import { FeaturedEvent } from "@/components/content/event-card";
 import { SectionHeading } from "@/components/content/section-heading";
 import { HomeHero } from "@/components/home/home-hero";
 import { Container } from "@/components/layout/container";
 import { Reveal } from "@/components/motion/reveal";
 import { TiltCard } from "@/components/motion/tilt-card";
 import { buttonVariants } from "@/components/ui/button";
-import { getFeaturedEvent, getSite } from "@/lib/cms/queries";
 import { BRAND, GALLERY_IMAGES } from "@/lib/gym/brand";
 import { PROGRAMS } from "@/lib/gym/programs";
+import { getSite } from "@/lib/gym/site";
 import { localBusinessJsonLd } from "@/lib/json-ld";
 import { cn } from "@/lib/utils";
 
-export default async function HomePage() {
-  const [site, featured] = await Promise.all([
-    Promise.resolve(getSite()),
-    getFeaturedEvent(),
-  ]);
-
-  const heroEvent = featured.status === "success" ? featured.data : null;
+export default function HomePage() {
+  const site = getSite();
 
   return (
     <>
@@ -30,18 +24,9 @@ export default async function HomePage() {
         }}
       />
 
-      <HomeHero event={heroEvent} gymName={site.name} city={site.city} />
+      <HomeHero city={site.city} />
 
       <Container className="space-y-16 py-12 sm:space-y-20 sm:py-16 md:space-y-28 md:py-24">
-        {featured.status === "success" ? (
-          <Reveal>
-            <section className="section-wash">
-              <SectionHeading eyebrow="Events" title="Upcoming fight night" />
-              <FeaturedEvent event={featured.data} />
-            </section>
-          </Reveal>
-        ) : null}
-
         <Reveal>
           <section className="section-wash section-wash-right">
             <SectionHeading eyebrow="Training" title="The floor" />
@@ -140,36 +125,36 @@ export default async function HomePage() {
 
         <Reveal>
           <section className="section-wash section-wash-right">
-          <TiltCard innerClassName="rounded-3xl">
-            <section className="relative isolate min-h-[280px] overflow-hidden">
-              <Image
-                src={BRAND.machines}
-                alt=""
-                fill
-                className="object-cover"
-                sizes="100vw"
-              />
-              <div className="absolute inset-0 bg-black/60" />
-              <div className="hero-red-soft absolute inset-0" />
-              <div className="relative z-10 px-4 py-12 text-center sm:px-6 sm:py-16 md:px-12 md:py-20">
-                <h2 className="text-2xl font-semibold tracking-tight sm:text-3xl md:text-4xl">
-                  Walk in, ready to work.
-                </h2>
-                <p className="mx-auto mt-4 max-w-md text-[15px] text-white/75">
-                  Membership and fight-night tickets start at the desk.
-                </p>
-                <Link
-                  href="/join"
-                  className={cn(
-                    buttonVariants({ size: "lg" }),
-                    "mt-8 h-11 w-full max-w-xs rounded-full px-8 sm:w-auto",
-                  )}
-                >
-                  Join the gym
-                </Link>
-              </div>
-            </section>
-          </TiltCard>
+            <TiltCard innerClassName="rounded-3xl">
+              <section className="relative isolate min-h-[280px] overflow-hidden">
+                <Image
+                  src={BRAND.machines}
+                  alt=""
+                  fill
+                  className="object-cover"
+                  sizes="100vw"
+                />
+                <div className="absolute inset-0 bg-black/60" />
+                <div className="hero-red-soft absolute inset-0" />
+                <div className="relative z-10 px-4 py-12 text-center sm:px-6 sm:py-16 md:px-12 md:py-20">
+                  <h2 className="text-2xl font-semibold tracking-tight sm:text-3xl md:text-4xl">
+                    Walk in, ready to work.
+                  </h2>
+                  <p className="mx-auto mt-4 max-w-md text-[15px] text-white/75">
+                    Membership and training programs start at the desk.
+                  </p>
+                  <Link
+                    href="/join"
+                    className={cn(
+                      buttonVariants({ size: "lg" }),
+                      "mt-8 h-11 w-full max-w-xs rounded-full px-8 sm:w-auto",
+                    )}
+                  >
+                    Join the gym
+                  </Link>
+                </div>
+              </section>
+            </TiltCard>
           </section>
         </Reveal>
       </Container>

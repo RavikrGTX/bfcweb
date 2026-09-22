@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { BrandLogo } from "@/components/brand/brand-logo";
 import { Container } from "@/components/layout/container";
-import { getSite } from "@/lib/cms/queries";
+import { getSite } from "@/lib/gym/site";
 import { NAV_LINKS } from "@/lib/nav";
 
 export async function SiteFooter() {
@@ -20,9 +20,20 @@ export async function SiteFooter() {
           </p>
           {site.email || site.phone ? (
             <p className="mt-4 text-sm break-words text-muted-foreground">
-              {site.email}
+              {site.email ? (
+                <a href={`mailto:${site.email}`} className="hover:text-white">
+                  {site.email}
+                </a>
+              ) : null}
               {site.email && site.phone ? " · " : ""}
-              {site.phone}
+              {site.phone ? (
+                <a
+                  href={`tel:${site.phone.replace(/\s+/g, "")}`}
+                  className="hover:text-white"
+                >
+                  {site.phone}
+                </a>
+              ) : null}
             </p>
           ) : null}
         </div>

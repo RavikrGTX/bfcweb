@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Inter } from "next/font/google";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
-import { getSite } from "@/lib/cms/queries";
+import { getSite } from "@/lib/gym/site";
 import { pageMetadata } from "@/lib/seo";
 import "./globals.css";
 

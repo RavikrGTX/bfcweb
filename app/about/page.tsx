@@ -1,6 +1,6 @@
 import Image from "next/image";
 import { PageShell, PageTitle } from "@/components/layout/page-shell";
-import { getSite } from "@/lib/cms/queries";
+import { getSite } from "@/lib/gym/site";
 import { BRAND } from "@/lib/gym/brand";
 import { pageMetadata } from "@/lib/seo";
 
